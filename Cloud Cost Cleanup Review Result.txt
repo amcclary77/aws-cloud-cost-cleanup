@@ -1,0 +1,60 @@
+Cloud Cost Cleanup Review: Results and Findings
+December 2026
+
+Objective
+
+Review AWS storage resources to identify underutilized capacity, potentially overprovisioned performance, temporary recovery storage and unnecessary resource retention. Estimate potential cost savings and document cleanup recommendations.
+
+Environment
+
+- AWS Management Console
+- Amazon EC2
+- Amazon Elastic Block Store (EBS), gp3
+- Amazon EBS snapshots
+- Linux
+- US West (Oregon)
+
+Key Findings
+
+1. AppLogs: Performance optimization
+
+AppLogs was configured with 20 GiB of storage, 6,000 IOPS and 250 MiB/s of throughput. AppLogs was configured with double the baseline IOPS and throughput for a gp3 volume (3,000 IOPS and 125 MiB/s). This represents a potential performance right-sizing opportunity, subject to application requirements.
+
+Estimated potential savings: $20.00 per month.
+
+2. New_App_Main: Storage right-sizing
+
+The AWS console displayed New_App_Main at 50 GiB, with 3,000 IOPS and 250 MiB/s throughput. The Linux application filesystem reported 1% utilization during the lab. Low point-in-time storage utilization and above-baseline throughput support a review of capacity and performance requirements.
+
+Estimated potential savings: $7.40 per month from storage and throughput right-sizing.
+
+3. Temporary recovery storage: Resource cleanup
+
+Recovery testing included a second mounted data device with a capacity of 55 GiB. The filesystem was expanded, and the test file was successfully read. Removing temporary recovery storage once it is no longer needed represents an opportunity to reduce recurring storage costs.
+
+Estimated potential savings: $4.40 per month, conditional on removal of the recovery volume.
+
+4. Snapshot retention: Completed cleanup action
+
+Successfully deleted an EBS snapshot while retaining the completed application recovery snapshot, App_Main_Snap.
+
+Estimated Financial Impact
+
+AppLogs performance optimization:               $20.00/month
+New_App_Main storage and throughput right-sizing: $7.40/month
+Temporary recovery storage removal:             $4.40/month
+Total potential monthly savings:                $31.80
+Annualized potential savings:                   $381.60
+
+Financial figures are modeled lab estimates, not actual billing reductions. Annualized savings assume 12 months of unchanged monthly savings. No separate savings figure is included for snapshot deletion.
+
+Recommendations
+
+- Right-size storage based on consumption, anticipated growth and migration requirements.
+- Review performance requirements before reducing provisioned IOPS and throughput.
+- Remove temporary recovery volumes after testing and dependency validation.
+- Establish snapshot retention policies, budget alerts and regular resource reviews.
+
+Conclusion
+
+The review identified three potential EBS cost-saving opportunities and demonstrated snapshot cleanup. Reviewing storage utilization, performance configurations and recovery requirements supports cost management decisions that balance potential savings with operational needs.
