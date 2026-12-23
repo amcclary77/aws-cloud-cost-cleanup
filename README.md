@@ -108,7 +108,6 @@ The findings demonstrate how storage utilization, provisioned performance and re
 
 ## Project Documents
 
-- [Project plan](cloud-cost-cleanup-review-project-plan%282%29.md)
 - [Cost cleanup review results](Cloud%20Cost%20Cleanup%20Review%20Result.txt)
 
 <!-- After publication, add the Medium project walkthrough link here. -->
