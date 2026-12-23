@@ -40,11 +40,11 @@ Successfully deleted an EBS snapshot while retaining the completed application r
 
 Estimated Financial Impact
 
-AppLogs performance optimization:               $20.00/month
+AppLogs performance optimization:                 $20.00/month
 New_App_Main storage and throughput right-sizing: $7.40/month
-Temporary recovery storage removal:             $4.40/month
-Total potential monthly savings:                $31.80
-Annualized potential savings:                   $381.60
+Temporary recovery storage removal:               $4.40/month
+Total potential monthly savings:                  $31.80
+Annualized potential savings:                     $381.60
 
 Financial figures are modeled lab estimates, not actual billing reductions. Annualized savings assume 12 months of unchanged monthly savings. No separate savings figure is included for snapshot deletion.
 
